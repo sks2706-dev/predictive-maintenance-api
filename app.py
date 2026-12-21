@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import Literal
 from pathlib import Path
 import joblib
@@ -19,11 +19,11 @@ app = FastAPI(
 
 # Input format
 class MachineInput(BaseModel):
-    air_temperature: float
-    process_temperature: float
-    rotational_speed: float
-    torque: float
-    tool_wear: float
+    air_temperature: float = Field(gt=0, allow_inf_nan=False)
+    process_temperature: float = Field(gt=0, allow_inf_nan=False)
+    rotational_speed: float = Field(ge=0, allow_inf_nan=False)
+    torque: float = Field(ge=0, allow_inf_nan=False)
+    tool_wear: float = Field(ge=0, allow_inf_nan=False)
     type: Literal["L", "M", "H"]
 
 

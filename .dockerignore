@@ -1,0 +1,13 @@
+.git/
+.gitignore
+env/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.ipynb
+.ipynb_checkpoints/
+data/
+.env
+.vscode/
+.pytest_cache/
